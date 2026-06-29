@@ -1,0 +1,4 @@
+node_modules/
+# Synced from repo-root /shared by the root "sync-artifacts" script (regenerated).
+data/
+*.log

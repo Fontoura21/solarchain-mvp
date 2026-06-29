@@ -1,0 +1,17 @@
+{
+  "name": "solarchain",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SolarChain MVP — peer-to-peer solar energy marketplace (contracts + oracle + web). Root orchestration scripts.",
+  "scripts": {
+    "install:all": "cd contracts && npm install && cd ../oracle && npm install && cd ../web && npm install",
+    "node": "cd contracts && npx hardhat node",
+    "deploy": "cd contracts && npx hardhat run scripts/deploy.ts --network localhost",
+    "seed": "cd contracts && npx hardhat run scripts/seed.ts --network localhost",
+    "sync-artifacts": "mkdir -p web/public/data oracle/data && cp -R shared/. web/public/data/ && cp -R shared/. oracle/data/",
+    "oracle": "cd oracle && npm run start",
+    "web": "cd web && npm run dev",
+    "demo": "bash scripts/demo.sh",
+    "e2e": "cd contracts && npx hardhat run --network localhost scripts/e2e-demo.ts"
+  }
+}
